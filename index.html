@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My APT Plan - Overflow Fixed</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --ink: #111827;
+      --muted: #64748b;
+      --line: #e5e7eb;
+      --blue: #2563eb;
+      --blue-dark: #1e40af;
+      --green: #059669;
+      --green-soft: #dcfce7;
+      --amber: #f59e0b;
+      --amber-soft: #fef3c7;
+      --red: #dc2626;
+      --red-soft: #fee2e2;
+      --shadow: 0 20px 55px rgba(15, 23, 42, 0.10);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    img,
+    video,
+    iframe {
+      max-width: 100%;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(37, 99, 235, 0.18), transparent 34rem),
+        radial-gradient(circle at top right, rgba(5, 150, 105, 0.13), transparent 32rem),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    .app {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 22px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 34px;
+      padding: 32px;
+      color: white;
+      background:
+        linear-gradient(135deg, rgba(15, 23, 42, 0.97), rgba(37, 99, 235, 0.92)),
+        radial-gradient(circle at 80% 0%, rgba(96, 165, 250, 0.35), transparent 24rem);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+      gap: 28px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.13);
+      color: #dbeafe;
+      font-size: 0.8rem;
+      font-weight: 850;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    h1 {
+      margin: 18px 0 12px;
+      font-size: clamp(2.4rem, 6vw, 4.9rem);
+      line-height: 0.98;
+      letter-spacing: -0.07em;
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin: 0;
+      color: #dbeafe;
+      font-size: 1.05rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 11px 16px;
+      border-radius: 14px;
+      font-weight: 850;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      color: #0f172a;
+      background: white;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.16);
+    }
+
+    .btn-ghost {
+      color: white;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .today-card {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 28px;
+      padding: 22px;
+    }
+
+    .today-card h2 {
+      color: white;
+      margin: 0 0 12px;
+      font-size: 1.25rem;
+    }
+
+    .today-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .today-item {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 11px;
+      border-radius: 16px;
+      color: #e0f2fe;
+      background: rgba(255, 255, 255, 0.10);
+    }
+
+    .today-item strong {
+      color: white;
+      display: block;
+    }
+
+    .nav {
+      position: sticky;
+      top: 12px;
+      z-index: 10;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin: 18px 0;
+      padding: 10px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+    }
+
+    .nav button {
+      white-space: nowrap;
+      border: 0;
+      cursor: pointer;
+      padding: 10px 14px;
+      border-radius: 14px;
+      color: #334155;
+      background: transparent;
+      font-weight: 850;
+    }
+
+    .nav button.active,
+    .nav button:hover {
+      color: white;
+      background: var(--blue);
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.25);
+    }
+
+    section {
+      margin: 18px 0;
+      padding: 28px;
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      box-shadow: 0 16px 44px rgba(15, 23, 42, 0.07);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: start;
+      margin-bottom: 18px;
+    }
+
+    .label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 0.76rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    h2 {
+      margin: 8px 0;
+      font-size: clamp(1.6rem, 3vw, 2.35rem);
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+    }
+
+    .section-head p {
+      max-width: 760px;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .daily-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 18px;
+      align-items: start;
+      min-width: 0;
+    }
+
+    .timer {
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 24px;
+      border-radius: 24px;
+      color: white;
+      background: linear-gradient(135deg, #0f172a, #1d4ed8);
+    }
+
+    .timer-display {
+      font-size: clamp(3.2rem, 9vw, 5.4rem);
+      font-weight: 950;
+      line-height: 1;
+      letter-spacing: -0.05em;
+      margin: 12px 0;
+    }
+
+    .timer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .timer small {
+      color: #bfdbfe;
+      max-width: 420px;
+    }
+
+    .progress-wrap {
+      margin: 14px 0 18px;
+      background: #e2e8f0;
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--green), var(--blue));
+      transition: width 0.25s ease;
+    }
+
+    .checklist {
+      display: grid;
+      gap: 10px;
+    }
+
+    .check-item {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 10px;
+      padding: 14px;
+      border-radius: 16px;
+      background: white;
+      border: 1px solid var(--line);
+      cursor: pointer;
+    }
+
+    .check-item input {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--green);
+    }
+
+    .check-item strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .check-item span {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .routine {
+      display: grid;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .move-card {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr);
+      gap: 16px;
+      padding: 18px;
+      border-radius: 22px;
+      background: white;
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.04);
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .move-card > div {
+      min-width: 0;
+    }
+
+    .move-number {
+      display: grid;
+      place-items: center;
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      color: white;
+      background: linear-gradient(135deg, var(--blue), #7c3aed);
+      font-weight: 950;
+      font-size: 1.2rem;
+    }
+
+    .move-card h3 {
+      margin: 0 0 5px;
+      font-size: 1.18rem;
+    }
+
+    .dose {
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      color: #065f46;
+      background: var(--green-soft);
+      font-weight: 850;
+      font-size: 0.86rem;
+    }
+
+    .move-card p {
+      margin: 0;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .video-note,
+    .source-link {
+      overflow-wrap: anywhere;
+    }
+
+    .phase-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .phase-card {
+      padding: 16px;
+      border-radius: 20px;
+      background: white;
+      border: 1px solid var(--line);
+    }
+
+    .phase-card h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+    }
+
+    .phase-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .desk-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .microbreaks {
+      display: grid;
+      gap: 10px;
+    }
+
+    .microbreak {
+      padding: 16px;
+      border-radius: 18px;
+      background: white;
+      border: 1px solid var(--line);
+    }
+
+    .microbreak strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .callout {
+      padding: 18px;
+      border-radius: 20px;
+      border: 1px solid #bfdbfe;
+      background: linear-gradient(135deg, #eff6ff, #ffffff);
+      margin-top: 18px;
+    }
+
+    .callout.warning {
+      border-color: #fecaca;
+      background: linear-gradient(135deg, #fef2f2, #ffffff);
+    }
+
+    .callout.good {
+      border-color: #a7f3d0;
+      background: linear-gradient(135deg, #ecfdf5, #ffffff);
+    }
+
+    .tracker-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: 1fr 130px;
+      gap: 10px;
+      align-items: center;
+      margin: 12px 0;
+    }
+
+    input[type="range"] {
+      width: 100%;
+    }
+
+    .result-box {
+      padding: 18px;
+      border-radius: 20px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      min-height: 130px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      overflow: hidden;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      margin-top: 18px;
+    }
+
+    th, td {
+      padding: 13px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    th {
+      background: #eff6ff;
+      color: #1e3a8a;
+      font-size: 0.9rem;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .floating-reset {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 20;
+      background: #0f172a;
+      color: white;
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.28);
+    }
+
+
+    .demo-video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #0f172a;
+      border: 1px solid var(--line);
+      margin: 12px 0 14px;
+      position: relative;
+    }
+
+    .demo-video video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #0f172a;
+    }
+
+    .video-note {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin: -4px 0 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .source-link {
+      color: var(--blue-dark);
+      font-weight: 850;
+      text-decoration: none;
+    }
+
+    .source-link:hover {
+      text-decoration: underline;
+    }
+
+    .media-warning {
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: var(--amber-soft);
+      border: 1px solid #fcd34d;
+      color: #78350f;
+      margin-bottom: 16px;
+      font-size: 0.94rem;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid,
+      .daily-grid,
+      .desk-grid,
+      .tracker-grid,
+      .phase-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 24px;
+      }
+
+      section {
+        padding: 20px;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .move-card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .demo-media {
+        width: 100%;
+        max-width: 340px;
+      }
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
+
+      .app {
+        max-width: none;
+        padding: 0;
+      }
+
+      .nav, .floating-reset, .hero-actions, .timer-controls {
+        display: none;
+      }
+
+      .hero, section {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+
+      .hero {
+        color: black;
+        background: white;
+        border: 1px solid #ddd;
+      }
+
+      .hero p, .pill, .today-card h2, .today-item, .today-item strong {
+        color: black;
+      }
+
+      .today-card, .today-item {
+        background: white;
+        border: 1px solid #ddd;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <header class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="pill">My personal APT plan • Home only • Desk job friendly</div>
+          <h1>Anterior Pelvic Tilt Daily System</h1>
+          <p>
+            This is the simple version: one clear 15-minute daily routine, one 2-minute movement break every 30 minutes,
+            and a few progression rules so it keeps working long-term. No gym needed.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#daily">Start today's routine</a>
+            <a class="btn btn-ghost" href="#desk">Open desk timer</a>
+          </div>
+        </div>
+
+        <aside class="today-card">
+          <h2>Today’s goal</h2>
+          <div class="today-list">
+            <div class="today-item"><div>✅</div><div><strong>15-minute routine</strong>2 stretches + 3 exercises.</div></div>
+            <div class="today-item"><div>⏱️</div><div><strong>2-minute break</strong>Move every 30 minutes of sitting.</div></div>
+            <div class="today-item"><div>🚶</div><div><strong>Walk</strong>10–30 minutes if possible.</div></div>
+            <div class="today-item"><div>📈</div><div><strong>Progress slowly</strong>Only make exercises harder when form is clean.</div></div>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <nav class="nav">
+      <button class="active" data-jump="daily">Daily routine</button>
+      <button data-jump="progression">Progression</button>
+      <button data-jump="desk">Desk timer</button>
+      <button data-jump="tracker">Tracker</button>
+      <button data-jump="safety">Safety</button>
+    </nav>
+
+    <section id="daily">
+      <div class="section-head">
+        <div>
+          <span class="label">15 minutes daily</span>
+          <h2>The simple daily routine</h2>
+          <p>
+            Do this once per day. It is intentionally simple so you actually stay consistent.
+            The stretches reduce hip stiffness. The exercises build glutes, core control, and pelvic control.
+          </p>
+        </div>
+      </div>
+
+      <div class="daily-grid">
+        <div>
+          <h3>Daily checklist</h3>
+          <div class="progress-wrap"><div id="dailyProgress" class="progress-bar"></div></div>
+          <div class="checklist" id="dailyChecklist">
+            <label class="check-item"><input type="checkbox" data-key="daily-stretch1"><span><strong>Stretch 1 done</strong>Kneeling hip-flexor stretch.</span></label>
+            <label class="check-item"><input type="checkbox" data-key="daily-stretch2"><span><strong>Stretch 2 done</strong>Cat-cow pelvic control.</span></label>
+            <label class="check-item"><input type="checkbox" data-key="daily-ex1"><span><strong>Exercise 1 done</strong>Glute bridges.</span></label>
+            <label class="check-item"><input type="checkbox" data-key="daily-ex2"><span><strong>Exercise 2 done</strong>Dead bugs.</span></label>
+            <label class="check-item"><input type="checkbox" data-key="daily-ex3"><span><strong>Exercise 3 done</strong>RKC plank.</span></label>
+          </div>
+        </div>
+
+        <div class="routine">
+          <div class="move-card">
+            <div class="move-number">1</div>
+            <div>
+              <h3>Hip-flexor stretch progression</h3>
+              <span class="dose">2 sets × 45–60 seconds per side</span>
+              <div class="demo-media">
+                <div class="demo-placeholder">
+                  <div>
+                    <strong>Use written form cues for this one</strong>
+                    I removed the wrong stock clip. For hip-flexor/couch stretch, exact pelvis position matters more than a generic video.
+                  </div>
+                </div>
+              </div>
+              <div class="video-note">
+                <span>Form references:</span>
+                <a class="source-link" href="https://support.runna.com/en/articles/8773113-kneeling-hip-flexor-stretch-tutorial" target="_blank" rel="noopener">kneeling stretch</a>
+                <a class="source-link" href="https://www.healthline.com/health/couch-stretch" target="_blank" rel="noopener">couch stretch</a>
+              </div>
+              <p>
+                <strong>Weeks 1–2:</strong> do the kneeling hip-flexor stretch. Kneel on one knee with a pillow under it.
+                Squeeze the glute of the kneeling leg, gently tuck your pelvis under, then lean forward slightly.
+                You should feel the front of the hip stretch. Do not arch your lower back.
+                <br><br>
+                <strong>Weeks 3+ upgrade:</strong> use the couch stretch on days your hip flexors/quads feel tight.
+                Put the back foot on a couch/wall, squeeze the back-leg glute, tuck pelvis first, then lift chest only as far as you can without lower-back arching.
+              </p>
+            </div>
+          </div>
+
+          <div class="move-card">
+            <div class="move-number">2</div>
+            <div>
+              <h3>Cat-cow pelvic control</h3>
+              <span class="dose">2 sets × 10–15 slow reps</span>
+              <div class="demo-media">
+                <video autoplay muted loop playsinline preload="metadata">
+                  <source src="https://www.pexels.com/download/video/5167959/" type="video/mp4">
+                </video>
+              </div>
+              <div class="video-note">
+                <span>Visual reference: cat-cow.</span>
+                <a class="source-link" href="https://www.pexels.com/video/people-doing-cat-cow-exercise-5167959/" target="_blank" rel="noopener">Open source</a>
+              </div>
+              <p>
+                On hands and knees, slowly move between arching and rounding your back. Focus on learning how your pelvis moves.
+                Do not rush the reps.
+              </p>
+            </div>
+          </div>
+
+          <div class="move-card">
+            <div class="move-number">3</div>
+            <div>
+              <h3>Glute bridges</h3>
+              <span class="dose">3 sets × 12–15 reps</span>
+              <div class="demo-media">
+                <video autoplay muted loop playsinline preload="metadata">
+                  <source src="https://www.pexels.com/download/video/6525487/" type="video/mp4">
+                </video>
+              </div>
+              <div class="video-note">
+                <span>Visual reference: glute bridge.</span>
+                <a class="source-link" href="https://www.pexels.com/video/woman-doing-glute-bridge-exercise-6525487/" target="_blank" rel="noopener">Open source</a>
+              </div>
+              <p>
+                Lie on your back, knees bent. Gently flatten your lower back, push through your heels, lift your hips,
+                and squeeze glutes hard at the top for 2 seconds.
+              </p>
+            </div>
+          </div>
+
+          <div class="move-card">
+            <div class="move-number">4</div>
+            <div>
+              <h3>Dead bugs</h3>
+              <span class="dose">3 sets × 8–10 reps per side</span>
+              <div class="demo-media">
+                <img src="https://flabfix.com/wp-content/uploads/2019/06/Dead-Bug.gif" alt="Dead bug exercise demonstration">
+              </div>
+              <div class="video-note">
+                <span>Visual demo: dead bug. Form cue source:</span>
+                <a class="source-link" href="https://www.nasm.org/resource-center/exercise-library/dead-bug" target="_blank" rel="noopener">NASM guide</a>
+              </div>
+              <p>
+                Lie on your back with arms up and knees bent at 90 degrees. Keep your lower back lightly pressed into the floor.
+                Lower opposite arm and leg only as far as you can without arching.
+              </p>
+            </div>
+          </div>
+
+          <div class="move-card">
+            <div class="move-number">5</div>
+            <div>
+              <h3>RKC plank</h3>
+              <span class="dose">3 sets × 10–30 seconds</span>
+              <div class="demo-media">
+                <div class="demo-placeholder">
+                  <div>
+                    <strong>RKC plank is not a normal plank</strong>
+                    Use the written cues below. Open the demo link instead of embedding, because YouTube blocks this video in-page.
+                  </div>
+                </div>
+              </div>
+              <div class="video-note">
+                <span>Exact demo reference:</span>
+                <a class="source-link" href="https://www.youtube.com/watch?v=0c1np4dV7ec" target="_blank" rel="noopener">Open RKC plank demo</a>
+              </div>
+              <p>
+                Forearm plank, but active. Clench fists, push forearms into the floor, pull elbows slightly toward toes,
+                squeeze glutes hard, and brace abs. Stop before your lower back sags. Quality beats long holds.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout good">
+        <strong>Best daily target:</strong> finish the routine in 15 minutes, then walk 10–30 minutes if possible.
+        Walking is not optional long-term; it helps prevent the sitting pattern from coming back.
+      </div>
+
+      <div class="callout good">
+        <strong>Couch stretch upgrade:</strong> after 2 weeks, you can swap the kneeling hip-flexor stretch for couch stretch on days your quads/hip flexors feel very tight.
+        Do 1–2 sets of 30–60 seconds per side. Squeeze the back-leg glute, tuck pelvis first, then lift chest only as far as you can without lower-back arching.
+      </div>
+
+    </section>
+
+    <section id="progression">
+      <div class="section-head">
+        <div>
+          <span class="label">Keep it working</span>
+          <h2>Progression without making it confusing</h2>
+          <p>
+            Keep the same 5 daily moves. Only change the difficulty after the routine feels easy for 1 full week with clean form.
+          </p>
+        </div>
+      </div>
+
+      <div class="phase-grid">
+        <div class="phase-card">
+          <h3>Weeks 1–2</h3>
+          <p>Learn form. Do not add weight. Your goal is control and consistency.</p>
+        </div>
+        <div class="phase-card">
+          <h3>Weeks 3–4</h3>
+          <p>Add a 2-second squeeze at the top of every bridge. Planks can go up to 30 seconds.</p>
+        </div>
+        <div class="phase-card">
+          <h3>Weeks 5–8</h3>
+          <p>Make bridges harder by using one leg or putting a backpack on your hips.</p>
+        </div>
+        <div class="phase-card">
+          <h3>Weeks 9–12</h3>
+          <p>Keep the daily routine. Couch stretch can replace kneeling stretch if you can maintain the glute squeeze and pelvic tuck.</p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Simple upgrade rule:</strong> when you can complete all sets easily with clean form, make only one thing harder:
+        add reps, add time, slow the movement, or add a light backpack. Do not upgrade everything at once.
+      </div>
+    </section>
+
+    <section id="desk">
+      <div class="section-head">
+        <div>
+          <span class="label">Desk job prevention</span>
+          <h2>2-minute movement break every 30 minutes</h2>
+          <p>
+            “Move for 1–3 minutes” can feel vague, so use this rule: <strong>every 30 minutes, move for exactly 2 minutes.</strong>
+            It is long enough to reset your hips/back and short enough that you will actually do it.
+          </p>
+        </div>
+      </div>
+
+      <div class="desk-grid">
+        <div class="timer">
+          <strong>30-minute sitting timer</strong>
+          <div id="timerDisplay" class="timer-display">30:00</div>
+          <small id="timerStatus">When this ends: stand up and do a 2-minute movement break.</small>
+          <div class="timer-controls">
+            <button class="btn btn-primary" id="timerBtn">Start</button>
+            <button class="btn btn-ghost" id="resetTimerBtn">Reset</button>
+            <button class="btn btn-ghost" id="breakDoneBtn">Break done</button>
+          </div>
+        </div>
+
+        <div>
+          <h3>Desk checklist</h3>
+          <div class="progress-wrap"><div id="deskProgress" class="progress-bar"></div></div>
+          <div class="checklist" id="deskChecklist">
+            <label class="check-item"><input type="checkbox" data-key="desk-feet"><span><strong>Feet supported</strong>Feet flat on floor or on a footrest.</span></label>
+            <label class="check-item"><input type="checkbox" data-key="desk-screen"><span><strong>Screen height fixed</strong>Top of screen at or slightly below eye level.</span></label>
+            <label class="check-item"><input type="checkbox" data-key="desk-keyboard"><span><strong>Keyboard close</strong>No reaching forward all day.</span></label>
+            <label class="check-item"><input type="checkbox" data-key="desk-back"><span><strong>Back supported</strong>Use chair support or a small towel at lower back level.</span></label>
+            <label class="check-item"><input type="checkbox" data-key="desk-breaks"><span><strong>2-minute breaks</strong>Break up sitting every 30 minutes.</span></label>
+          </div>
+        </div>
+      </div>
+
+      <h3>What to do during the 2-minute break</h3>
+      <div class="microbreaks">
+        <div class="microbreak"><strong>Best default</strong>Walk for 2 minutes. This is the easiest and most reliable option.</div>
+        <div class="microbreak"><strong>If stuck in a room</strong>Do 10 slow chair squats, then walk in place.</div>
+        <div class="microbreak"><strong>If hips feel tight</strong>Do 30 seconds hip-flexor stretch per side, then walk around.</div>
+        <div class="microbreak"><strong>If back feels stiff</strong>Do 8 slow cat-cow reps or standing pelvic tilts.</div>
+      </div>
+    </section>
+
+    <section id="tracker">
+      <div class="section-head">
+        <div>
+          <span class="label">Saved locally</span>
+          <h2>Weekly tracker</h2>
+          <p>
+            These sliders save on your browser using localStorage. They will work on GitHub Pages and stay saved on the same device/browser.
+          </p>
+        </div>
+      </div>
+
+      <div class="tracker-grid">
+        <div class="callout">
+          <h3 style="margin-top: 0;">Self-check</h3>
+          <div class="input-row"><label for="stiffness">Stiffness today</label><input id="stiffness" data-key="track-stiffness" type="range" min="0" max="10" value="5"></div>
+          <div class="input-row"><label for="pain">Lower-back discomfort</label><input id="pain" data-key="track-pain" type="range" min="0" max="10" value="3"></div>
+          <div class="input-row"><label for="walk">Walking consistency</label><input id="walk" data-key="track-walk" type="range" min="0" max="10" value="4"></div>
+          <div class="input-row"><label for="breaks">Break consistency</label><input id="breaks" data-key="track-breaks" type="range" min="0" max="10" value="4"></div>
+          <button class="btn btn-primary" id="checkBtn">Update feedback</button>
+        </div>
+        <div class="result-box" id="feedback">
+          Move the sliders and press “Update feedback.”
+        </div>
+      </div>
+
+      <table>
+        <tr><th>Measure</th><th>How often</th><th>Goal</th></tr>
+        <tr><td>Daily routine</td><td>Daily</td><td>Most days completed, not perfection.</td></tr>
+        <tr><td>Breaks</td><td>During sitting</td><td>2 minutes every 30 minutes.</td></tr>
+        <tr><td>Walking</td><td>Daily if possible</td><td>10–30 minutes, gradually more.</td></tr>
+        <tr><td>Side-view photo</td><td>Every 2 weeks</td><td>Look for trend, not perfect pelvic angle.</td></tr>
+      </table>
+    </section>
+
+    <section id="safety">
+      <div class="section-head">
+        <div>
+          <span class="label">Safety</span>
+          <h2>When to stop and get checked</h2>
+          <p>
+            This is a training plan, not a diagnosis. Most posture issues are not dangerous, but some symptoms need medical attention.
+          </p>
+        </div>
+      </div>
+
+      <div class="callout warning">
+        <strong>Get urgent medical help:</strong> new urinary retention or incontinence, saddle numbness, loss of bowel control,
+        rapidly worsening leg weakness, fever with back pain, major trauma, unexplained weight loss, history of cancer,
+        or severe night/rest pain.
+      </div>
+
+      <div class="callout">
+        <strong>Get assessed by a physiotherapist or doctor</strong> if pain travels down your leg, one side is much weaker,
+        you get deep groin catching/locking, or you follow this consistently for 8–12 weeks with no improvement.
+      </div>
+    </section>
+
+    <button class="btn floating-reset" id="resetAllBtn">Reset saved data</button>
+  </div>
+
+  <script>
+    const STORAGE_PREFIX = "apt-plan-v3:";
+
+    const save = (key, value) => localStorage.setItem(STORAGE_PREFIX + key, JSON.stringify(value));
+    const load = (key, fallback) => {
+      try {
+        const value = localStorage.getItem(STORAGE_PREFIX + key);
+        return value === null ? fallback : JSON.parse(value);
+      } catch {
+        return fallback;
+      }
+    };
+
+    // Navigation
+    const navButtons = document.querySelectorAll(".nav button");
+    navButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        document.getElementById(button.dataset.jump).scrollIntoView({ behavior: "smooth", block: "start" });
+        navButtons.forEach(b => b.classList.remove("active"));
+        button.classList.add("active");
+      });
+    });
+
+    // Checklists with localStorage
+    function initChecklist(containerId, progressId) {
+      const inputs = document.querySelectorAll(`#${containerId} input[type="checkbox"]`);
+      const progress = document.getElementById(progressId);
+
+      function updateProgress() {
+        const checked = Array.from(inputs).filter(input => input.checked).length;
+        progress.style.width = `${(checked / inputs.length) * 100}%`;
+      }
+
+      inputs.forEach(input => {
+        const key = input.dataset.key;
+        input.checked = load(key, false);
+        input.addEventListener("change", () => {
+          save(key, input.checked);
+          updateProgress();
+        });
+      });
+
+      updateProgress();
+    }
+
+    initChecklist("dailyChecklist", "dailyProgress");
+    initChecklist("deskChecklist", "deskProgress");
+
+    // Sliders with localStorage
+    const sliders = document.querySelectorAll("input[type='range'][data-key]");
+    sliders.forEach(slider => {
+      slider.value = load(slider.dataset.key, slider.value);
+      slider.addEventListener("input", () => save(slider.dataset.key, slider.value));
+    });
+
+    // Feedback
+    const checkBtn = document.getElementById("checkBtn");
+    const feedback = document.getElementById("feedback");
+
+    function updateFeedback() {
+      const stiffness = Number(document.getElementById("stiffness").value);
+      const pain = Number(document.getElementById("pain").value);
+      const walk = Number(document.getElementById("walk").value);
+      const breaks = Number(document.getElementById("breaks").value);
+
+      let messages = [];
+
+      if (pain >= 7) {
+        messages.push("Pain is high. Reduce intensity and consider getting assessed, especially if pain travels down your leg.");
+      }
+      if (stiffness >= 7) {
+        messages.push("Stiffness is high. Be strict with daily stretches and the 2-minute movement breaks.");
+      }
+      if (walk <= 4) {
+        messages.push("Walking consistency is low. Start with 10 minutes daily.");
+      }
+      if (breaks <= 4) {
+        messages.push("Break consistency is low. The 30-minute timer is probably your biggest win right now.");
+      }
+      if (messages.length === 0) {
+        messages.push("Good trend. Keep the same routine and progress slowly only when form is clean.");
+      }
+
+      feedback.innerHTML = "<strong>Your feedback:</strong><br>" + messages.map(m => `• ${m}`).join("<br>");
+      save("feedback", feedback.innerHTML);
+    }
+
+    checkBtn.addEventListener("click", updateFeedback);
+    feedback.innerHTML = load("feedback", "Move the sliders and press “Update feedback.”");
+
+    // 30-minute timer with localStorage
+    const timerDisplay = document.getElementById("timerDisplay");
+    const timerStatus = document.getElementById("timerStatus");
+    const timerBtn = document.getElementById("timerBtn");
+    const resetTimerBtn = document.getElementById("resetTimerBtn");
+    const breakDoneBtn = document.getElementById("breakDoneBtn");
+
+    let seconds = load("timer-seconds", 30 * 60);
+    let isRunning = false;
+    let interval = null;
+
+    function renderTimer() {
+      const m = Math.floor(seconds / 60).toString().padStart(2, "0");
+      const s = (seconds % 60).toString().padStart(2, "0");
+      timerDisplay.textContent = `${m}:${s}`;
+      save("timer-seconds", seconds);
+    }
+
+    function stopTimer() {
+      clearInterval(interval);
+      interval = null;
+      isRunning = false;
+      timerBtn.textContent = "Start";
+    }
+
+    function startTimer() {
+      if (isRunning) {
+        stopTimer();
+        return;
+      }
+
+      isRunning = true;
+      timerBtn.textContent = "Pause";
+      timerStatus.textContent = "Timer running. When it ends, take a 2-minute movement break.";
+
+      interval = setInterval(() => {
+        seconds -= 1;
+
+        if (seconds <= 0) {
+          stopTimer();
+          seconds = 0;
+          timerStatus.textContent = "Break time: move for exactly 2 minutes, then press “Break done”.";
+          alert("Break time: move for exactly 2 minutes.");
+        }
+
+        renderTimer();
+      }, 1000);
+    }
+
+    timerBtn.addEventListener("click", startTimer);
+
+    resetTimerBtn.addEventListener("click", () => {
+      stopTimer();
+      seconds = 30 * 60;
+      timerStatus.textContent = "When this ends: stand up and do a 2-minute movement break.";
+      renderTimer();
+    });
+
+    breakDoneBtn.addEventListener("click", () => {
+      stopTimer();
+      seconds = 30 * 60;
+      timerStatus.textContent = "Good. Timer reset for your next 30-minute sitting block.";
+      save("desk-breaks", true);
+      const breakCheckbox = document.querySelector("input[data-key='desk-breaks']");
+      if (breakCheckbox) {
+        breakCheckbox.checked = true;
+        breakCheckbox.dispatchEvent(new Event("change"));
+      }
+      renderTimer();
+    });
+
+    renderTimer();
+
+    // Reset all saved data
+    document.getElementById("resetAllBtn").addEventListener("click", () => {
+      if (!confirm("Reset all saved checklist, timer, and tracker data?")) return;
+      Object.keys(localStorage)
+        .filter(key => key.startsWith(STORAGE_PREFIX))
+        .forEach(key => localStorage.removeItem(key));
+      location.reload();
+    });
+  </script>
+</body>
+</html>
